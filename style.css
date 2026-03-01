@@ -1,0 +1,102 @@
+/* RESET & FONTS */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Arial', sans-serif; }
+body { background-color:#121212; color:#fff; line-height:1.6; }
+
+/* PAGE D’ACCUEIL */
+.intro-page {
+    position:relative; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+    background: url('https://source.unsplash.com/1600x900/?nightclub,party') center/cover no-repeat; overflow:hidden;
+}
+.intro-page::after {
+    content:""; position:absolute; top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.6); animation: blurPulse 10s infinite alternate;
+}
+@keyframes blurPulse { 0%{filter:blur(2px);}50%{filter:blur(0);}100%{filter:blur(2px);} }
+
+.logo { width:100px; margin-bottom:20px; animation: logoBounce 2s infinite; }
+@keyframes logoBounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);} }
+
+.intro-page h1 { position:relative; z-index:1; font-size:3rem; margin-bottom:20px; text-shadow:2px 2px 8px #000; animation:textPulse 2s infinite; }
+.intro-page p { position:relative; z-index:1; font-size:1.2rem; margin-bottom:30px; text-shadow:1px 1px 5px #000; }
+@keyframes textPulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.05);} }
+
+.intro-page button {
+    position:relative; z-index:1; padding:10px 25px; font-size:1rem; border-radius:25px; 
+    background: linear-gradient(135deg,#2196f3,#1976d2); color:#fff; cursor:pointer; 
+    box-shadow:0 4px 12px rgba(33,150,243,0.5); transition: all 0.3s ease;
+}
+.intro-page button:hover { transform: scale(1.08); box-shadow:0 0 25px #1976d2; }
+
+/* MAIN CONTENT */
+#mainContent { display:none; padding-bottom:50px; }
+
+/* HEADER */
+header {
+    display:flex; justify-content:space-between; align-items:center; padding:20px 50px;
+    background-color:#1e1e1e; flex-wrap:wrap; gap:10px; border-bottom:2px solid #ff416c;
+}
+header input, header select { padding:10px; border-radius:10px; border:none; background:#2c2c2c; color:#fff; }
+
+/* FORM CREATION */
+form {
+    display:flex; flex-direction:column; gap:10px; padding:20px 50px; background:#1e1e1e; border-radius:15px;
+    margin:20px 50px; box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
+form input, form textarea, form select {
+    padding:10px; border-radius:10px; border:none; background:#2c2c2c; color:#fff; transition:0.3s;
+}
+form input:focus, form textarea:focus, form select:focus { outline:2px solid #ff416c; }
+form button { padding:8px 18px; font-size:0.95rem; border-radius:20px; background:linear-gradient(135deg,#2196f3,#1976d2); color:#fff; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.3); transition:0.3s; }
+form button:hover { transform:scale(1.05); box-shadow:0 0 20px rgba(33,150,243,0.6); }
+#eventPrice { display:none; }
+
+/* EVENTS GRID */
+#events-container { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; padding:30px 50px; }
+.event-card {
+    background:#1e1e1e; border-radius:15px; overflow:hidden; transition: transform 0.3s, box-shadow 0.3s;
+    display:flex; flex-direction:column; position:relative;
+}
+.event-card:hover { transform:scale(1.05) rotateX(2deg); box-shadow:0 10px 25px rgba(33,150,243,0.6); }
+.event-card img { width:100%; height:200px; object-fit:cover; }
+.event-card .event-info { padding:15px; flex-grow:1; display:flex; flex-direction:column; justify-content:space-between; }
+.event-card h3 { margin-bottom:10px; font-size:1.5rem; }
+.event-card p { font-size:0.9rem; color:#ccc; margin-bottom:5px; }
+
+/* PROGRESS BAR & AVATARS */
+.progress-bar { background:#333; border-radius:5px; height:12px; margin-top:5px; overflow:hidden; }
+.progress-fill { height:100%; background:#00c853; width:0%; transition:0.5s; border-radius:5px; }
+.avatar-container { display:flex; gap:5px; margin-top:5px; flex-wrap:wrap; }
+.avatar { width:25px; height:25px; border-radius:50%; background:#00c853; display:flex; justify-content:center; align-items:center; font-size:0.7rem; color:#fff; }
+
+/* BADGES POPULARITE */
+.popular-badge { position:absolute; top:10px; right:10px; background:#ffea00; color:#000; padding:3px 8px; border-radius:12px; font-size:0.75rem; font-weight:bold; }
+
+/* MES INSCRIPTIONS */
+#myEvents { padding:20px 50px; background:#1e1e1e; margin:20px; border-radius:15px; }
+#myEvents h2 { margin-bottom:15px; }
+#myEventsList p { color:#ccc; margin-bottom:5px; }
+
+/* BOUTONS */
+.register-btn { background: linear-gradient(135deg,#2196f3,#1976d2); color:#fff; font-weight:500; margin-top:10px; }
+.register-btn:hover { background: linear-gradient(135deg,#1976d2,#1565c0); }
+
+.unregister-btn, .delete-btn { background: linear-gradient(135deg,#d50000,#b71c1c); color:#fff; font-size:0.85rem; margin-top:5px; }
+.unregister-btn:hover, .delete-btn:hover { background: linear-gradient(135deg,#b71c1c,#880000); }
+
+/* MODALE */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:10; }
+.modal-content { background:#1e1e1e; padding:30px; border-radius:15px; width:90%; max-width:400px; animation: modalAppear 0.3s ease; }
+@keyframes modalAppear { from{ transform:scale(0.8); opacity:0; } to{ transform:scale(1); opacity:1; } }
+.modal-content h3 { margin-bottom:20px; }
+.modal-content input { width:100%; padding:10px; border-radius:10px; border:none; background:#2c2c2c; color:#fff; margin-bottom:10px; }
+.modal-content button { width:100%; padding:8px 18px; border-radius:20px; background:#2196f3; color:#fff; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.3); }
+.modal-content button:hover { background:#1976d2; }
+.close { position:absolute; top:20px; right:30px; font-size:30px; cursor:pointer; color:#fff; }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    header{ flex-direction:column; }
+    header input, header select{ width:100%; margin-bottom:10px; }
+    #events-container, form, #myEvents{ padding:20px; margin:20px; }
+    .modal-content{ padding:20px; }
+}

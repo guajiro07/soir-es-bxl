@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soirées Bruxelles Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PAGE D’ACCUEIL -->
+<div class="intro-page" id="intro">
+    <img src="logo.png" alt="Logo Soirées Bruxelles" class="logo">
+    <h1>Soirées Bruxelles</h1>
+    <p>Découvre, crée et inscris-toi aux meilleures soirées !</p>
+    <button id="startBtn">Commencer</button>
+</div>
+
+<!-- CONTENU PRINCIPAL -->
+<div id="mainContent">
+
+<header>
+    <h1>Soirées à Bruxelles</h1>
+    <input type="text" id="search" placeholder="Rechercher une soirée...">
+    <select id="categoryFilter">
+        <option value="">Toutes les catégories</option>
+        <option value="Electro">Electro</option>
+        <option value="Hip-Hop">Hip-Hop</option>
+        <option value="Jazz">Jazz</option>
+        <option value="Pop">Pop</option>
+        <option value="Autre">Autre</option>
+    </select>
+</header>
+
+<!-- FORMULAIRE CREER SOIREE -->
+<form id="createEventForm">
+    <input type="text" id="eventName" placeholder="Nom de la soirée" required>
+    <input type="date" id="eventDate" required>
+    <input type="text" id="eventLocation" placeholder="Lieu" required>
+    <input type="url" id="eventImage" placeholder="URL image (optionnel)">
+    <textarea id="eventDescription" placeholder="Description" rows="3"></textarea>
+    <select id="eventCategory" required>
+        <option value="" disabled selected>Catégorie</option>
+        <option value="Electro">Electro</option>
+        <option value="Hip-Hop">Hip-Hop</option>
+        <option value="Jazz">Jazz</option>
+        <option value="Pop">Pop</option>
+        <option value="Autre">Autre</option>
+    </select>
+    <input type="number" id="eventMaxParticipants" placeholder="Nombre max participants" min="1" required>
+    <input type="number" id="eventMinAge" placeholder="Âge minimum requis" min="0" required>
+    <label>
+        <input type="checkbox" id="eventPaid"> Soirée payante ?
+    </label>
+    <input type="number" id="eventPrice" placeholder="Prix (€)" min="0" style="display:none;">
+    <button type="submit">Ajouter la soirée</button>
+</form>
+
+<!-- LISTE DES SOIREES -->
+<main id="events-container"></main>
+
+<!-- MES INSCRIPTIONS -->
+<section id="myEvents">
+    <h2>Mes inscriptions</h2>
+    <div id="myEventsList"></div>
+</section>
+</div>
+
+<!-- MODALE INSCRIPTION -->
+<div id="registrationModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h3>S’inscrire à la soirée</h3>
+    <form id="registrationForm">
+      <input type="text" id="regName" placeholder="Nom" required>
+      <input type="text" id="regCommune" placeholder="Commune" required>
+      <input type="number" id="regAge" placeholder="Âge" required>
+      <input type="email" id="regEmail" placeholder="Email (optionnel)">
+      <button type="submit">Confirmer l’inscription</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
